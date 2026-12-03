@@ -1,0 +1,665 @@
+﻿
+/* ==========================================
+   1. DESIGN SYSTEM
+   ========================================== */
+
+:root {
+    --portal-sidebar-width: 255px;
+    --portal-navy: #111e32;
+    --portal-navy-light: #1e304a;
+    --portal-primary: #2563eb;
+    --portal-primary-hover: #1d4ed8;
+    --portal-background: #f1f5f9;
+    --portal-surface: #ffffff;
+    --portal-text: #1e293b;
+    --portal-muted: #64748b;
+    --portal-border: #e2e8f0;
+    --portal-radius: 10px;
+    --portal-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+}
+
+
+/* ==========================================
+   2. GLOBAL STYLES
+   ========================================== */
+
+html {
+    min-height: 100%;
+    font-size: 14px;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background: var(--portal-background);
+    color: var(--portal-text);
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+}
+
+.portal-shell {
+    min-height: 100vh;
+    display: flex;
+}
+
+
+/* ==========================================
+   3. SIDEBAR
+   ========================================== */
+
+.portal-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: var(--portal-sidebar-width);
+    background: var(--portal-navy);
+    color: #a9b9cf;
+    display: flex;
+    flex-direction: column;
+    z-index: 1040;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    transition: transform 0.25s ease;
+}
+
+.portal-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 26px 20px;
+    color: white;
+}
+
+    .portal-brand:hover {
+        color: white;
+    }
+
+.brand-icon {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--portal-primary);
+    color: white;
+    border-radius: 11px;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+}
+
+.brand-title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.brand-subtitle {
+    color: #94a3b8;
+    font-size: 0.62rem;
+    letter-spacing: 1.3px;
+    font-weight: 600;
+}
+
+.sidebar-navigation {
+    flex: 1;
+    padding: 0 12px 20px;
+}
+
+.nav-section-title {
+    margin: 25px 10px 8px;
+    color: #8294ad;
+    font-size: 0.67rem;
+    font-weight: 700;
+    letter-spacing: 1.1px;
+    text-transform: uppercase;
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 43px;
+    padding: 10px 12px;
+    margin: 3px 0;
+    color: #b9c7d9;
+    border-radius: 7px;
+    font-size: 0.91rem;
+    font-weight: 500;
+    transition: background-color 0.15s, color 0.15s;
+}
+
+    .sidebar-link i {
+        width: 20px;
+        flex-shrink: 0;
+        font-size: 1.12rem;
+    }
+
+    .sidebar-link:hover {
+        background: var(--portal-navy-light);
+        color: #ffffff;
+    }
+
+    .sidebar-link.active {
+        background: #244675;
+        color: #ffffff;
+        font-weight: 600;
+        box-shadow: inset 3px 0 0 #60a5fa;
+    }
+
+.sidebar-footer {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.sidebar-footer-icon {
+    color: #93c5fd;
+    font-size: 1.5rem;
+}
+
+.sidebar-footer-title {
+    color: #e2e8f0;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.sidebar-footer-text {
+    color: #8294ad;
+    font-size: 0.75rem;
+}
+
+
+/* ==========================================
+   4. MAIN WORKSPACE
+   ========================================== */
+
+.portal-workspace {
+    margin-left: var(--portal-sidebar-width);
+    width: calc( 100% - var(--portal-sidebar-width) );
+    min-height: 100vh;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.portal-content {
+    flex: 1;
+    width: 100%;
+    max-width: 1700px;
+    margin: 0 auto;
+    padding: 32px;
+}
+
+
+/* ==========================================
+   5. TOP NAVIGATION
+   ========================================== */
+
+.portal-topbar {
+    min-height: 72px;
+    padding: 12px 28px;
+    background: white;
+    border-bottom: 1px solid var(--portal-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+}
+
+.topbar-left,
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-width: 0;
+}
+
+.portal-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.85rem;
+    color: var(--portal-muted);
+}
+
+    .portal-breadcrumb a {
+        color: var(--portal-muted);
+    }
+
+    .portal-breadcrumb i {
+        font-size: 0.65rem;
+    }
+
+    .portal-breadcrumb span {
+        font-weight: 600;
+        color: var(--portal-text);
+    }
+
+.role-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 11px;
+    background: #eff6ff;
+    color: #1d4ed8;
+    border: 1px solid #dbeafe;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.account-navigation .navbar-nav {
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.account-navigation .nav-link {
+    font-size: 0.85rem;
+    color: var(--portal-text);
+    font-weight: 500;
+}
+
+    .account-navigation .nav-link:hover {
+        color: var(--portal-primary);
+    }
+
+.sidebar-toggle {
+    display: none;
+    background: transparent;
+    border: 0;
+    padding: 4px 8px;
+    color: var(--portal-text);
+    font-size: 1.7rem;
+}
+
+
+/* ==========================================
+   6. TYPOGRAPHY
+   ========================================== */
+
+.portal-content h1,
+.portal-content h2 {
+    color: #0f172a;
+    font-weight: 700;
+    letter-spacing: -0.7px;
+    margin-bottom: 16px;
+}
+
+.portal-content h1 {
+    font-size: 1.95rem;
+}
+
+.portal-content h2 {
+    font-size: 1.75rem;
+}
+
+.portal-content h3 {
+    font-weight: 650;
+}
+
+.portal-content h4 {
+    font-size: 1.15rem;
+    font-weight: 650;
+    margin-top: 24px;
+    margin-bottom: 16px;
+}
+
+.portal-content h5 {
+    font-size: 1rem;
+    font-weight: 650;
+}
+
+.portal-content h6 {
+    color: var(--portal-muted);
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+
+.portal-content p {
+    line-height: 1.7;
+}
+
+
+/* ==========================================
+   7. CARDS
+   ========================================== */
+
+.portal-content .card {
+    background: var(--portal-surface);
+    border: 1px solid var(--portal-border);
+    border-radius: var(--portal-radius);
+    box-shadow: var(--portal-shadow);
+}
+
+.portal-content .card-body {
+    padding: 24px;
+}
+
+.portal-content .card-header {
+    padding: 16px 20px;
+    background: white;
+    border-bottom: 1px solid var(--portal-border);
+    font-weight: 600;
+}
+
+.portal-content .card h3 {
+    font-size: 1.85rem;
+    margin-bottom: 0;
+    letter-spacing: -0.5px;
+}
+
+
+/* ==========================================
+   8. BUTTONS
+   ========================================== */
+
+.portal-content .btn {
+    padding: 9px 16px;
+    border-radius: 7px;
+    font-size: 0.87rem;
+    font-weight: 600;
+    transition: background-color 0.15s, box-shadow 0.15s;
+}
+
+.portal-content .btn-primary {
+    background: var(--portal-primary);
+    border-color: var(--portal-primary);
+}
+
+    .portal-content .btn-primary:hover {
+        background: var(--portal-primary-hover);
+        border-color: var(--portal-primary-hover);
+    }
+
+.portal-content .btn-danger {
+    background: #dc2626;
+    border-color: #dc2626;
+}
+
+    .portal-content .btn-danger:hover {
+        background: #b91c1c;
+        border-color: #b91c1c;
+    }
+
+.portal-content .btn-sm {
+    padding: 5px 10px;
+    font-size: 0.78rem;
+}
+
+
+/* ==========================================
+   9. TABLES
+   ========================================== */
+
+.portal-content .table-responsive {
+    background: white;
+    border: 1px solid var(--portal-border);
+    border-radius: var(--portal-radius);
+    box-shadow: var(--portal-shadow);
+    margin-bottom: 24px;
+}
+
+.portal-content .table {
+    margin-bottom: 0;
+    font-size: 0.85rem;
+    vertical-align: middle;
+    --bs-table-striped-bg: #f8fafc;
+    --bs-table-hover-bg: #eff6ff;
+}
+
+    .portal-content .table thead th {
+        background: #f8fafc;
+        color: #475569;
+        font-size: 0.77rem;
+        font-weight: 650;
+        padding: 14px 16px;
+        border-bottom: 1px solid var(--portal-border);
+        white-space: nowrap;
+    }
+
+    .portal-content .table tbody td {
+        padding: 14px 16px;
+        border-color: var(--portal-border);
+        vertical-align: middle;
+    }
+
+.portal-content .table-bordered {
+    border-color: var(--portal-border);
+}
+
+.portal-content .table tbody tr:hover {
+    --bs-table-accent-bg: #eff6ff;
+}
+
+
+/* ==========================================
+   10. FORM CONTROLS
+   ========================================== */
+
+.portal-content .form-control,
+.portal-content .form-select {
+    min-height: 42px;
+    padding: 9px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 0.9rem;
+}
+
+    .portal-content .form-control:focus,
+    .portal-content .form-select:focus {
+        border-color: #60a5fa;
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+.portal-content .form-label,
+.portal-content .control-label {
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 6px;
+}
+
+.portal-content .form-group {
+    margin-bottom: 18px;
+}
+
+
+/* ==========================================
+   11. BADGES AND ALERTS
+   ========================================== */
+
+.portal-content .badge {
+    padding: 6px 9px;
+    font-size: 0.73rem;
+    font-weight: 600;
+    border-radius: 5px;
+}
+
+    .portal-content .badge.bg-success {
+        background: #dcfce7 !important;
+        color: #166534 !important;
+    }
+
+    .portal-content .badge.bg-warning {
+        background: #fef3c7 !important;
+        color: #92400e !important;
+    }
+
+    .portal-content .badge.bg-danger {
+        background: #fee2e2 !important;
+        color: #991b1b !important;
+    }
+
+.portal-content .alert {
+    padding: 18px 20px;
+    border-radius: var(--portal-radius);
+    font-size: 0.88rem;
+}
+
+.portal-content .alert-danger {
+    background: #fff1f2;
+    border-color: #fecdd3;
+    color: #9f1239;
+}
+
+.portal-content .alert-info {
+    background: #eff6ff;
+    border-color: #bfdbfe;
+    color: #1e40af;
+}
+
+.portal-content .alert-success {
+    background: #f0fdf4;
+    border-color: #bbf7d0;
+    color: #166534;
+}
+
+
+/* ==========================================
+   12. FOOTER
+   ========================================== */
+
+.portal-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 18px 32px;
+    background: white;
+    border-top: 1px solid var(--portal-border);
+    color: var(--portal-muted);
+    font-size: 0.78rem;
+}
+
+.footer-links {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+    .footer-links a {
+        color: var(--portal-muted);
+    }
+
+        .footer-links a:hover {
+            color: var(--portal-primary);
+        }
+
+.footer-divider {
+    color: #cbd5e1;
+}
+
+
+/* ==========================================
+   13. ACCESSIBILITY
+   ========================================== */
+
+.sidebar-link:focus-visible,
+.sidebar-toggle:focus-visible,
+.portal-brand:focus-visible {
+    outline: 2px solid #60a5fa;
+    outline-offset: 3px;
+}
+
+
+/* ==========================================
+   14. RESPONSIVE DESIGN
+   ========================================== */
+
+.sidebar-overlay {
+    display: none;
+}
+
+@media (max-width: 991.98px) {
+
+    .portal-sidebar {
+        transform: translateX(-100%);
+    }
+
+    .portal-workspace {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .sidebar-toggle {
+        display: inline-flex;
+    }
+
+    .sidebar-open .portal-sidebar {
+        transform: translateX(0);
+    }
+
+    .sidebar-open .sidebar-overlay {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 23, 42, 0.5);
+        z-index: 1030;
+    }
+
+    .portal-content {
+        padding: 24px;
+    }
+
+    .portal-topbar {
+        padding: 12px 18px;
+    }
+}
+
+@media (max-width: 575.98px) {
+
+    .portal-content {
+        padding: 18px 14px;
+    }
+
+    .portal-topbar {
+        padding: 10px 12px;
+    }
+
+    .portal-breadcrumb {
+        display: none;
+    }
+
+    .role-label {
+        display: none;
+    }
+
+    .portal-footer {
+        padding: 16px;
+    }
+
+    .portal-content .card-body {
+        padding: 16px;
+    }
+
+    .portal-content h2 {
+        font-size: 1.4rem;
+    }
+
+    .portal-content .table tbody td {
+        padding: 10px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .portal-sidebar,
+    .sidebar-link,
+    .portal-content .btn {
+        transition: none;
+    }
+}

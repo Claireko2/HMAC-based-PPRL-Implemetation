@@ -1,0 +1,11 @@
+{
+  "license": {
+    "licenseId": "DEMO-VALID-001",
+    "customerId": "DEMO-CORP",
+    "licenseType": "Trial",
+    "issuedAtUtc": "2026-10-07T23:02:59.7829306+00:00",
+    "validFromUtc": "2026-10-07T00:00:00+00:00",
+    "validUntilUtc": "2026-12-07T23:59:59+00:00"
+  },
+  "signature": "cwbSgnXS5/SZE7ivohgqgGXxyZr\u002B4hQ/7AqQZiyZ/cBRjH4Zw4LhQVCXGUq/CW81Zny1olgMltJz9jdO7e3krpv7Mb2SXJPDhNJjImTD89xlOHFEh/LQ90yZqQXNiypyz39gX\u002BYuzqahcgRAYH4dPa2GJihxVQpkdvTdYXv3WwvXgXavolIrfNcLLEPCuZEFmK1jPuCr1kIHG1UpGNXRTlTtBgqJDUWCIsk6unJsWuOZ1J3sMO8LwfmvXDdf48sATR\u002B\u002BJj160BWPtorHJ2PJsyNv5YS7QiKeLyFGe8fL\u002BeTfekfsOo1VniC5qyeB/llKhxQNN5ofbCNmzN9\u002BJLKWw06Gu99k6\u002BmzoLHDjen7QiiB3npqu7w3TeMHH0iy5sWZ5/\u002B9qAppPyyY7f5H7a3cC9epOq09Un2KPoQxzkWYSZ29v/wk0A1SiifC4Lf\u002BAoP0O\u002B6BPDwZICAvazuPg6dpKFsw7\u002BcRIHbQvQQ3X8Dhv6ejAlOfu1e6cKncKsmlczyi"
+}

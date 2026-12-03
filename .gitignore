@@ -1,0 +1,59 @@
+LicensingKeys/
+**/license-private.pem
+node_modules/
+TestFiles/
+Keys/
+# Visual Studio temporary files
+.vs/
+*.vsidx
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Build output
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+
+# IDE settings
+.idea/
+.vscode/
+
+# Sensitive configuration
+appsettings.Development.json
+appsettings.Production.json
+appsettings.Local.json
+secrets.json
+.env
+.env.*
+!.env.example
+
+# Certificates and private keys
+*.pfx
+*.p12
+*.key
+*.pem
+
+# Database files and backups
+*.mdf
+*.ldf
+*.bak
+*.bacpac
+
+# Logs
+*.log
+logs/
+
+# Test results
+TestResults/
+coverage/
+
+# Publishing output
+publish/
+*.pubxml.user
+
+# Operating system files
+Thumbs.db
+.DS_Store

@@ -1,0 +1,330 @@
+﻿@model MVP_1B2.Models.ViewModels.PprlRunViewModel
+
+@{
+    ViewData["Title"] = "PPRL Demonstration";
+}
+
+<h2>Privacy-Preserving Record Linkage</h2>
+
+<p>
+    This demonstration compares client records from two simulated
+    organizations using HMAC-SHA256 tokens instead of plaintext
+    personal information during the matching process.
+</p>
+
+<!-- ==========================================
+     1. Data Sources and Execution Buttons
+     ========================================== -->
+
+<div class="card mb-4">
+    <div class="card-body">
+
+        <h5>Data Sources</h5>
+
+        <p>
+            <strong>Organization A:</strong>
+            Existing Clients table
+        </p>
+
+        <p>
+            <strong>Organization B:</strong>
+            PartnerClientRecords table
+        </p>
+
+        <form asp-controller="Pprl"
+              asp-action="Run"
+              method="post">
+
+            @Html.AntiForgeryToken()
+
+            <button type="submit"
+                    name="showLeakageDemo"
+                    value="false"
+                    class="btn btn-primary">
+                Run PPRL
+            </button>
+
+            <button type="submit"
+                    name="showLeakageDemo"
+                    value="true"
+                    class="btn btn-danger">
+                Run with Leakage Demo
+            </button>
+
+        </form>
+
+    </div>
+</div>
+
+@if (Model.HasRun)
+{
+    <!-- ==========================================
+         2. Execution Summary
+         ========================================== -->
+
+    <h4>Execution Summary</h4>
+
+    <div class="row mb-4 g-3">
+
+        <div class="col-md-3">
+            <div class="card p-3 h-100">
+                <h6>Organization A</h6>
+                <h3>@Model.OrganizationARecordCount</h3>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card p-3 h-100">
+                <h6>Organization B</h6>
+                <h3>@Model.OrganizationBRecordCount</h3>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card p-3 h-100">
+                <h6>Token Records</h6>
+                <h3>@Model.TokenRecordCount</h3>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card p-3 h-100">
+                <h6>Matching Candidates</h6>
+                <h3>@Model.Matches.Count</h3>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card p-3 h-100">
+                <h6>Exact Matches</h6>
+                <h3 class="text-success">
+                    @Model.Matches.Count(
+                    m => m.MatchingKeyCount == 3)
+            </h3>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card p-3 h-100">
+            <h6>Partial Candidates</h6>
+            <h3 class="text-warning">
+                @Model.Matches.Count(
+                                m => m.MatchingKeyCount < 3)
+            </h3>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card p-3 h-100">
+            <h6>Unmatched Clients</h6>
+            <h3>@Model.UnmatchedClients.Count</h3>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card p-3 h-100">
+            <h6>Unmatched Partners</h6>
+            <h3>@Model.UnmatchedPartners.Count</h3>
+        </div>
+    </div>
+
+</div>
+
+
+    <!-- ==========================================
+         4. Matching Results
+         ========================================== -->
+
+    <h4>Matching Results</h4>
+
+    @if (Model.Matches.Any())
+    {
+        <div class="table-responsive">
+
+            <table class="table table-bordered table-striped align-middle">
+
+                <thead class="table-light">
+
+                    <tr>
+                        <th>Client Record ID</th>
+
+                        <th>Partner Record Code</th>
+
+                        <th>Matching Key Count</th>
+
+                        <th>Matched Keys</th>
+
+                        <th>Classification</th>
+
+                        @if (Model.ShowLeakageDemo)
+                        {
+                            <th class="text-danger">
+                                Client Services
+                            </th>
+
+                            <th class="text-danger">
+                                Service Rates
+                            </th>
+                        }
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    @foreach (var match in Model.Matches)
+                    {
+                        <tr>
+
+                            <td>@match.ClientRecordID</td>
+
+                            <td>@match.PartnerRecordCode</td>
+
+                            <td>
+                                @match.MatchingKeyCount / 3
+                            </td>
+
+                            <td>@match.MatchedKeys</td>
+
+                            <td>
+                                @if (match.MatchingKeyCount == 3)
+                                {
+                                    <span class="badge bg-success">
+                                        @match.Classification
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-warning text-dark">
+                                        @match.Classification
+                                    </span>
+                                }
+                            </td>
+
+                            @if (Model.ShowLeakageDemo)
+                            {
+                                <!-- Client Services -->
+
+                                <td class="text-danger">
+
+                                    @if (match.MatchingKeyCount != 3)
+                                    {
+                                        <span class="text-muted">
+                                            Not disclosed
+                                        </span>
+                                    }
+                                    else if (match.ClientServices.Any())
+                                    {
+                                        @foreach (var service
+                                                            in match.ClientServices)
+                                        {
+                                            <div>
+                                                @service.ServiceName
+                                            </div>
+                                        }
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted">
+                                            No assigned services
+                                        </span>
+                                    }
+
+                                </td>
+
+                                <!-- Service Rates -->
+
+                                <td class="text-danger">
+
+                                    @if (match.ClientServices.Any())
+                                    {
+                                        @foreach (var service
+                                                            in match.ClientServices)
+                                        {
+                                            <div>
+                                                @service.ServiceRate.ToString("C")
+                                            </div>
+                                        }
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted">
+                                            -
+                                        </span>
+                                    }
+
+                                </td>
+                            }
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info">
+            No matching candidates were found.
+        </div>
+    }
+
+    <!-- ==========================================
+         5. Unmatched Organization A Records
+         ========================================== -->
+
+    <div class="card mb-3">
+
+        <div class="card-body">
+
+            <h5>
+                Unmatched Organization A Records
+                (@Model.UnmatchedClients.Count)
+            </h5>
+
+            @if (Model.UnmatchedClients.Any())
+            {
+                <p class="mb-0">
+                    @string.Join(", ", Model.UnmatchedClients)
+                </p>
+            }
+            else
+            {
+                <p class="mb-0">None</p>
+            }
+
+        </div>
+
+    </div>
+
+    <!-- ==========================================
+         6. Unmatched Organization B Records
+         ========================================== -->
+
+    <div class="card mb-3">
+
+        <div class="card-body">
+
+            <h5>
+                Unmatched Organization B Records
+                (@Model.UnmatchedPartners.Count)
+            </h5>
+
+            @if (Model.UnmatchedPartners.Any())
+            {
+                <p class="mb-0">
+                    @string.Join(", ", Model.UnmatchedPartners)
+                </p>
+            }
+            else
+            {
+                <p class="mb-0">None</p>
+            }
+
+        </div>
+
+    </div>
+}

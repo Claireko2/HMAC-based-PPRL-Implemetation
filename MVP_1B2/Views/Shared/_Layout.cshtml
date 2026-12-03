@@ -1,0 +1,458 @@
+﻿@{
+    var currentController =
+        ViewContext.RouteData.Values["controller"]?.ToString();
+
+    var currentAction =
+        ViewContext.RouteData.Values["action"]?.ToString();
+
+    var isAuthenticated =
+        User.Identity?.IsAuthenticated == true;
+
+    var isAdmin = User.IsInRole("Administrator");
+    var isManager = User.IsInRole("Manager");
+    var isEmployee = User.IsInRole("Employee");
+    var isClient = User.IsInRole("Client");
+
+    var canManageClients =
+        isAdmin || isManager || isEmployee;
+
+    var canManageEmployees =
+        isAdmin || isManager;
+
+    var roleName = isAdmin ? "Administrator"
+        : isManager ? "Manager"
+        : isEmployee ? "Employee"
+        : isClient ? "Client"
+        : "Guest";
+
+    string Active(string controller, string action = "Index")
+    {
+        return string.Equals(
+                   currentController,
+                   controller,
+                   StringComparison.OrdinalIgnoreCase)
+               &&
+               string.Equals(
+                   currentAction,
+                   action,
+                   StringComparison.OrdinalIgnoreCase)
+            ? "active"
+            : "";
+    }
+}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"] | MVP Management Portal</title>
+
+    <script type="importmap"></script>
+
+    <link rel="stylesheet"
+          href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <link rel="stylesheet"
+          href="~/css/site.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/MVP_1B2.styles.css"
+          asp-append-version="true" />
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+
+    <!-- Custom portal styling -->
+    <link rel="stylesheet"
+          href="~/css/portal.css"
+          asp-append-version="true" />
+</head>
+
+<body>
+
+    <div class="portal-shell">
+
+        <!-- ======================================
+             SIDEBAR
+             ====================================== -->
+
+        <aside class="portal-sidebar" id="portalSidebar">
+
+            <a class="portal-brand"
+               asp-area=""
+               asp-controller="Home"
+               asp-action="Index">
+
+                <div class="brand-icon">
+                    <i class="bi bi-grid-1x2-fill"></i>
+                </div>
+
+                <div>
+                    <div class="brand-title">MVP Portal</div>
+
+                    <div class="brand-subtitle">
+                        MANAGEMENT SYSTEM
+                    </div>
+                </div>
+
+            </a>
+
+            <nav class="sidebar-navigation">
+
+                <!-- WORKSPACE -->
+
+                <div class="nav-section-title">
+                    Workspace
+                </div>
+
+                <a class="sidebar-link @Active("Home")"
+                   asp-area=""
+                   asp-controller="Home"
+                   asp-action="Index">
+
+                    <i class="bi bi-house-door"></i>
+                    <span>Overview</span>
+
+                </a>
+
+                <a class="sidebar-link @Active("Services")"
+                   asp-area=""
+                   asp-controller="Services"
+                   asp-action="Index">
+
+                    <i class="bi bi-briefcase"></i>
+                    <span>Services</span>
+
+                </a>
+
+                <!-- MANAGEMENT -->
+                @if (canManageClients ||
+                                canManageEmployees ||
+                                isClient)
+                {
+                    <div class="nav-section-title">
+                        Management
+                    </div>
+                }
+
+                @if (canManageClients)
+                {
+                    <a class="sidebar-link @Active("Clients")"
+                       asp-area=""
+                       asp-controller="Clients"
+                       asp-action="Index">
+
+                        <i class="bi bi-people"></i>
+                        <span>Clients</span>
+
+                    </a>
+                }
+
+                @if (canManageEmployees)
+                {
+                    <a class="sidebar-link @Active("Employees")"
+                       asp-area=""
+                       asp-controller="Employees"
+                       asp-action="Index">
+
+                        <i class="bi bi-person-badge"></i>
+                        <span>Employees</span>
+
+                    </a>
+                }
+
+                @if (isClient)
+                {
+                    <a class="sidebar-link @Active("Clients", "MyProfile")"
+                       asp-area=""
+                       asp-controller="Clients"
+                       asp-action="MyProfile">
+
+                        <i class="bi bi-person-circle"></i>
+                        <span>My Profile</span>
+
+                    </a>
+                }
+
+                <!-- REPORTS -->
+                @if (canManageClients)
+                {
+                    <div class="nav-section-title">
+                        Reports
+                    </div>
+
+                    <a class="sidebar-link @Active("Clients", "ClientsByCity")"
+                       asp-area=""
+                       asp-controller="Clients"
+                       asp-action="ClientsByCity">
+
+                        <i class="bi bi-geo-alt"></i>
+                        <span>Clients by City</span>
+
+                    </a>
+
+                    <a class="sidebar-link @Active("Clients", "ClientsWithoutServices")"
+                       asp-area=""
+                       asp-controller="Clients"
+                       asp-action="ClientsWithoutServices">
+
+                        <i class="bi bi-person-exclamation"></i>
+                        <span>Unassigned Clients</span>
+
+                    </a>
+                }
+
+                <!-- SECURITY AND ADMINISTRATION -->
+                @if (isAuthenticated)
+                {
+                    <div class="nav-section-title">
+                        Security &amp; Administration
+                    </div>
+
+                    <a class="sidebar-link @Active("TwoFactor")"
+                       asp-area=""
+                       asp-controller="TwoFactor"
+                       asp-action="Index">
+
+                        <i class="bi bi-shield-lock"></i>
+                        <span>Account Security</span>
+
+                    </a>
+                }
+
+                @if (isAdmin)
+                {
+                    <a class="sidebar-link @Active("Users")"
+                       asp-area=""
+                       asp-controller="Users"
+                       asp-action="Index">
+
+                        <i class="bi bi-person-gear"></i>
+                        <span>User Roles</span>
+
+                    </a>
+
+                    <a class="sidebar-link @Active("Pprl")"
+                       asp-area=""
+                       asp-controller="Pprl"
+                       asp-action="Index">
+
+                        <i class="bi bi-diagram-3"></i>
+                        <span>PPRL Demonstration</span>
+
+                    </a>
+                }
+
+                <!-- INFORMATION -->
+
+                <div class="nav-section-title">
+                    Information
+                </div>
+
+                <a class="sidebar-link @Active("Home", "Privacy")"
+                   asp-area=""
+                   asp-controller="Home"
+                   asp-action="Privacy">
+
+                    <i class="bi bi-info-circle"></i>
+                    <span>Privacy Policy</span>
+
+                </a>
+
+            </nav>
+
+            <div class="sidebar-footer">
+
+                <div class="sidebar-footer-icon">
+                    <i class="bi bi-shield-check"></i>
+                </div>
+
+                <div>
+                    <div class="sidebar-footer-title">
+                        Management Portal
+                    </div>
+
+                    <div class="sidebar-footer-text">
+                        MVP_1B2
+                    </div>
+                </div>
+
+            </div>
+
+        </aside>
+
+        <!-- Mobile sidebar overlay -->
+
+        <div class="sidebar-overlay"
+             id="sidebarOverlay">
+        </div>
+
+        <!-- ======================================
+             MAIN WORKSPACE
+             ====================================== -->
+
+        <div class="portal-workspace">
+
+            <!-- TOP NAVIGATION -->
+
+            <header class="portal-topbar">
+
+                <div class="topbar-left">
+
+                    <button type="button"
+                            class="sidebar-toggle"
+                            id="sidebarToggle"
+                            aria-label="Toggle navigation"
+                            aria-controls="portalSidebar"
+                            aria-expanded="false">
+
+                        <i class="bi bi-list"></i>
+
+                    </button>
+
+                    <div class="portal-breadcrumb">
+
+                        <a asp-area=""
+                           asp-controller="Home"
+                           asp-action="Index">
+                            Workspace
+                        </a>
+
+                        <i class="bi bi-chevron-right"></i>
+
+                        <span>
+                            @(ViewData["Title"] ?? "Overview")
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <div class="topbar-right">
+
+                    @if (isAuthenticated)
+                    {
+                        <div class="role-label">
+
+                            <i class="bi bi-person-check"></i>
+
+                            @roleName
+
+                        </div>
+                    }
+
+                    <div class="account-navigation">
+                        <partial name="_LoginPartial" />
+                    </div>
+
+                </div>
+
+            </header>
+
+            <!-- PAGE CONTENT -->
+
+            <main role="main" class="portal-content">
+
+                @RenderBody()
+
+            </main>
+
+            <!-- FOOTER -->
+
+            <footer class="portal-footer">
+
+                <div>
+                    &copy; @DateTime.Now.Year
+                    MVP Management System
+                </div>
+
+                <div class="footer-links">
+
+                    <a asp-area=""
+                       asp-controller="Home"
+                       asp-action="Privacy">
+                        Privacy Policy
+                    </a>
+
+                    <span class="footer-divider">|</span>
+
+                    <span>MVP_1B2</span>
+
+                </div>
+
+            </footer>
+
+        </div>
+
+    </div>
+
+    <!-- ======================================
+         SCRIPTS
+         ====================================== -->
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+    <script src="~/js/site.js"
+            asp-append-version="true">
+    </script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const toggle =
+                document.getElementById("sidebarToggle");
+
+            const overlay =
+                document.getElementById("sidebarOverlay");
+
+            function setSidebar(open) {
+
+                document.body.classList.toggle(
+                    "sidebar-open", open);
+
+                toggle.setAttribute(
+                    "aria-expanded", String(open));
+            }
+
+            toggle.addEventListener("click", function () {
+
+                setSidebar(
+                    !document.body.classList.contains(
+                        "sidebar-open"));
+            });
+
+            overlay.addEventListener("click", function () {
+
+                setSidebar(false);
+            });
+
+            document.addEventListener("keydown", function (event) {
+
+                if (event.key === "Escape") {
+                    setSidebar(false);
+                }
+            });
+
+            window.addEventListener("resize", function () {
+
+                if (window.innerWidth >= 992) {
+                    setSidebar(false);
+                }
+            });
+        });
+    </script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>
